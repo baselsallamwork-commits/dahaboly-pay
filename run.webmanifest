@@ -1,0 +1,34 @@
+{
+ "name": "Dahab Run",
+ "short_name": "Dahab Run",
+ "description": "Run through the streets of Dahab \u2014 endless runner game.",
+ "start_url": "./run.html",
+ "scope": "./",
+ "id": "./run.html",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "portrait",
+ "background_color": "#160c35",
+ "theme_color": "#160c35",
+ "icons": [
+  {
+   "src": "run-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "run-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "run-icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
