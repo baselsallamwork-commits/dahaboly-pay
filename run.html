@@ -1839,7 +1839,7 @@ body.pwa .rntopbar [data-r=quit]{display:none}
 #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#160c35,#5a2486 55%,#d9628f);z-index:1}#boot img{width:min(70vw,360px)}
 </style></head><body class="pwa"><div id="boot"><img src="run-icon-512.png" alt="Dahab Run"></div><div id="toast"></div>
 <script>
-const BUILD='1796032168';const $=q=>document.querySelector(q);
+const BUILD='1796033163';const $=q=>document.querySelector(q);
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function toast(m){const el=$('#toast');el.textContent=m;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2200)}
@@ -2227,7 +2227,7 @@ function runStart(){if(document.querySelector('.rnwrap'))return;const el=documen
   addEventListener('keydown',RN.key);runReset(false);RN.on=true;RN.t0=performance.now();requestAnimationFrame(runLoop)}
 function runCanGo(){if(RN.rv)return false;return RN.ldOk||!RN.ldStart||performance.now()-RN.ldStart>30000}
 function runLdUI(){const b=RN.el&&RN.el.querySelector('.rnld i');if(b)b.style.width=Math.round((RN.ld||0)*100)+'%';const t=RN.el&&RN.el.querySelector('.rnld em');if(t)t.textContent=Math.round((RN.ld||0)*100)+'%'}
-const RUNNET=/github\.io$|^localhost$|^127\./.test(location.hostname)||!!window.RUN_NET;
+let RUNNET=/github\.io$|^localhost$|^127\./.test(location.hostname)||!!window.RUN_NET;
 function runModels(gl){const go=()=>{const M=window.RUNM||{};const ps=[];{const ck=rChar(),src=M[ck]||M.boy;SK.soft=ck==='girl'?1:0;if(src)ps.push(skLoad(gl,src).then(()=>{SK.soft=ck==='girl'?1:0}))}if(M.vendor)ps.push(skLoad(gl,M.vendor,SKC));for(const k of['bus','jeep','camel','ramp'])if(M[k])ps.push(propLoad(gl,k,M[k]));for(const k of['shop','arch','dive','guest','resto','cafe','tent','surf','palm','sign','light','beach','boat','coral'])if(M[k])ps.push(propLoad(gl,k,M[k],1));for(const k of['bus','jeep','camel','ramp','shop','arch','dive','guest','resto','cafe','tent','surf','palm','sign','light','beach','boat','coral'])if(M[k+'_l'])propLoad(gl,k+'_l',M[k+'_l'],['bus','jeep','camel','ramp'].includes(k)?undefined:1);if(M.p3d&&RN.r3)try{p3dApply(RN.r3,M.p3d)}catch(e){console.warn('p3d',e)}
     let nd=0;const tot=ps.length||1;ps.forEach(p=>Promise.resolve(p).catch(()=>0).then(()=>{nd++;RN.ld=Math.max(RN.ld||0,Math.min(.99,.3+.69*nd/tot));runLdUI()}));Promise.all(ps.map(p=>Promise.resolve(p).catch(()=>0))).then(()=>{RN.ld=1;RN.ldOk=1;if(RN.el&&RN.state==='ready')runPanel()})};
   if(window.RUNM){RN.ldOk=1;return go()}if(RN.ldStart)return;RN.ldStart=performance.now();RN.ld=0;
@@ -2235,7 +2235,7 @@ function runModels(gl){const go=()=>{const M=window.RUNM||{};const ps=[];{const 
     const fk=setInterval(()=>{if(RN.ld>=.95||RN.ldOk){clearInterval(fk);return}RN.ld+=(.95-RN.ld)*.04;runLdUI()},200)};
   if(location.protocol==='file:')return viaTag();
   try{const x=new XMLHttpRequest();x.open('GET',(RUNNET?'runmodels-net.js':'runmodels.js')+'?v='+BUILD);x.onprogress=e=>{const tt=RUNNET?8e5:1.8e7;RN.ld=Math.min(RUNNET?.3:.95,(RUNNET?.3:.95)*e.loaded/(e.lengthComputable&&e.total>1e5?e.total:tt));runLdUI()};
-    x.onload=()=>{if(x.status!==200&&x.status!==0)return viaTag();const sc=document.createElement('script');sc.id='runm';sc.text=x.responseText;document.head.appendChild(sc);if(window.RUNM)go();else viaTag()};x.onerror=viaTag;x.send()}catch(e){viaTag()}}
+    x.onload=()=>{if(x.status!==200&&x.status!==0){if(RUNNET){RUNNET=false;RN.ldStart=0;return runModels(gl)}return viaTag()}const sc=document.createElement('script');sc.id='runm';sc.text=x.responseText;document.head.appendChild(sc);if(!window.RUNM)return viaTag();if(!RUNNET)return go();fetch(window.RUNM.boy,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)return go();throw 0}).catch(()=>{console.warn('m/ missing, using runmodels.js');sc.remove();delete window.RUNM;RUNNET=false;RN.ldStart=0;runModels(gl)})};x.onerror=viaTag;x.send()}catch(e){viaTag()}}
 function p3dApply(R,P){const T=M4.trs,mk=(k,src,m)=>{if(P[src])R.mesh(k,g=>gData(g,P[src],m))};
   mk('low','low');mk('fanous','fanous');mk('jetpack','jetpack');mk('coin','coin');mk('p_x2','p_x2');mk('p_mag','p_mag');mk('p_shoe','p_shoe');mk('p_box','p_box');mk('p_let','p_let');
   mk('board','board',T(0,.1,0));mk('p_board','board',T(0,0,0,.4,0,0));mk('p_jet','jetpack',T(0,0,0,0,0,0,1.15));RN.p3d=1}
