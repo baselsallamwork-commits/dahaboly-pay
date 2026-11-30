@@ -1840,7 +1840,7 @@ html.sa,html.sa body{height:var(--rh)!important;overflow:hidden}html.sa .rnwrap{
 #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#160c35,#5a2486 55%,#d9628f);z-index:1}#boot img{width:min(70vw,360px)}
 </style></head><body class="pwa"><div id="boot"><img src="run-icon-512.png" alt="Dahab Run"></div><div id="toast"></div><script>(function(){const st=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(!st)return;const f=()=>{const port=innerHeight>=innerWidth,h=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);document.documentElement.style.setProperty('--rh',Math.max(h,innerHeight)+'px');document.documentElement.classList.add('sa')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))})()</script>
 <script>
-const BUILD='1796039947';const $=q=>document.querySelector(q);
+const BUILD='1796040733';const $=q=>document.querySelector(q);
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function toast(m){const el=$('#toast');el.textContent=m;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2200)}
@@ -2236,7 +2236,7 @@ function runModels(gl){const go=()=>{const M=window.RUNM||{};const ps=[];{const 
     const fk=setInterval(()=>{if(RN.ld>=.95||RN.ldOk){clearInterval(fk);return}RN.ld+=(.95-RN.ld)*.04;runLdUI()},200)};
   if(location.protocol==='file:')return viaTag();
   try{const x=new XMLHttpRequest();x.open('GET',(RUNNET?'runmodels-net.js':'runmodels.js')+'?v='+BUILD);x.onprogress=e=>{const tt=RUNNET?8e5:1.8e7;RN.ld=Math.min(RUNNET?.3:.95,(RUNNET?.3:.95)*e.loaded/(e.lengthComputable&&e.total>1e5?e.total:tt));runLdUI()};
-    x.onload=()=>{if(x.status!==200&&x.status!==0){if(RUNNET){RUNNET=false;RN.ldStart=0;return runModels(gl)}return viaTag()}const sc=document.createElement('script');sc.id='runm';sc.text=x.responseText;document.head.appendChild(sc);if(!window.RUNM)return viaTag();if(!RUNNET)return go();fetch(window.RUNM.boy,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)return go();throw 0}).catch(()=>{console.warn('m/ missing, using runmodels.js');sc.remove();delete window.RUNM;RUNNET=false;RN.ldStart=0;runModels(gl)})};x.onerror=viaTag;x.send()}catch(e){viaTag()}}
+    x.onload=()=>{if(x.status!==200&&x.status!==0){if(RUNNET){RUNNET=false;RN.ldStart=0;return runModels(gl)}return viaTag()}const sc=document.createElement('script');sc.id='runm';sc.text=x.responseText;document.head.appendChild(sc);if(!window.RUNM)return viaTag();if(!RUNNET)return go();fetch(window.RUNM.boy).then(r=>{if(r.ok)return go();throw 0}).catch(()=>{console.warn('m/ missing, using runmodels.js');sc.remove();delete window.RUNM;RUNNET=false;RN.ldStart=0;runModels(gl)})};x.onerror=viaTag;x.send()}catch(e){viaTag()}}
 function p3dApply(R,P){const T=M4.trs,mk=(k,src,m)=>{if(P[src])R.mesh(k,g=>gData(g,P[src],m))};
   mk('low','low');mk('fanous','fanous');mk('jetpack','jetpack');mk('coin','coin');mk('p_x2','p_x2');mk('p_mag','p_mag');mk('p_shoe','p_shoe');mk('p_box','p_box');mk('p_let','p_let');
   mk('board','board',T(0,.1,0));mk('p_board','board',T(0,0,0,.4,0,0));mk('p_jet','jetpack',T(0,0,0,0,0,0,1.15));RN.p3d=1}
