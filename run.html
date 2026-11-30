@@ -1839,7 +1839,7 @@ body.pwa .rntopbar [data-r=quit]{display:none}
 #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#160c35,#5a2486 55%,#d9628f);z-index:1}#boot img{width:min(70vw,360px)}
 </style></head><body class="pwa"><div id="boot"><img src="run-icon-512.png" alt="Dahab Run"></div><div id="toast"></div>
 <script>
-const BUILD='1796033163';const $=q=>document.querySelector(q);
+const BUILD='1796035576';const $=q=>document.querySelector(q);
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function toast(m){const el=$('#toast');el.textContent=m;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2200)}
@@ -2207,7 +2207,7 @@ function runStart(){if(document.querySelector('.rnwrap'))return;const el=documen
   document.body.appendChild(el);document.body.classList.add('rnon');RN.el=el;const cv=el.querySelector('canvas');RN.cv=cv;
   try{const gl=cv.getContext('webgl',{antialias:false,alpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});RN.r3=gl?r3Init(gl):null}catch(e){console.warn(e);RN.r3=null}
   if(RN.r3)runModels(RN.r3.gl);if(!RN.r3){el.remove();document.body.classList.remove('rnon');toast(RL('جهازك مش بيدعم الـ3D','Your device does not support 3D'));return}
-  RN.rs=RN.rs||1;const mob=matchMedia('(pointer:coarse)').matches;const fit=()=>{const d=Math.max(1,Math.min(mob?2:2,devicePixelRatio||1)*RN.rs);cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'};fit();RN.fit=fit;addEventListener('resize',fit);
+  RN.rs=RN.rs||1;const mob=matchMedia('(pointer:coarse)').matches;const fit=()=>{const d=Math.max(1,Math.min(2,devicePixelRatio||1)*RN.rs),w=Math.max(1,cv.parentElement?.clientWidth||innerWidth),h=Math.max(1,cv.parentElement?.clientHeight||innerHeight);cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width='100%';cv.style.height='100%'};fit();RN.fit=fit;addEventListener('resize',fit);try{new ResizeObserver(()=>fit()).observe(cv.parentElement)}catch(e){}
   RN.best=+(lsGet('dp_rbest')||0);RN.bank=+(lsGet('dp_rgold')||0);misLoad();
   el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const k=b.dataset.r;
     if(k==='quit')runQuit();else if(k==='go'||k==='again'){if(runCanGo())runReset(true)}else if(k==='pause'){if(RN.state==='play'){RN.state='pause';runPanel()}}else if(k==='resume'){RN.state='play';runPanel()}
@@ -2406,7 +2406,7 @@ function runCrash(o){if(RN.inv>0||RN.jet>0)return;if(RN.board>0){RN.board=0;RN.i
 function runStumble(o){if(RN.stum>0){RN.stum=0;return runCrash(o)}RN.stum=6;RN.lane=RN.prevLane;RN.x=RN.prevLane*LW+(RN.x>RN.prevLane*LW?.35:-.35);RN.lch=-9;RN.shake=.3;RN.inv=Math.max(RN.inv,.5);runWord(RL('اوعى!','Watch out!'));try{sfx('jail')}catch(e){}}
 // adaptive resolution: find the screen's refresh (60/90/120Hz) and keep every frame inside it
 function runPerf(ms){if(!(ms>0)||ms>250||document.hidden)return;const P=RN.pf||(RN.pf={n:0,min:99,ema:0,bad:0,good:0});P.n++;
-  if(P.n<90){P.min=Math.min(P.min,ms);P.ema=ms;return}const tgt=Math.max(6.5,P.min);P.ema+=(ms-P.ema)*.06;
+  if(P.n<90){P.min=Math.min(P.min,ms);P.ema=ms;return}const tgt=Math.max(17.2,P.min);P.ema+=(ms-P.ema)*.06;
   if(P.ema>tgt*1.22){P.bad+=ms;P.good=0}else{P.good+=ms;P.bad=Math.max(0,P.bad-ms*.5)}
   if(P.bad>900&&RN.rs>.75){RN.rs=Math.max(.75,RN.rs-.06);RN.fit();P.bad=0;P.ema=tgt}
   else if(P.good>5000&&RN.rs<1){RN.rs=Math.min(1,RN.rs+.05);RN.fit();P.good=0}}
