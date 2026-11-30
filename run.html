@@ -1839,7 +1839,7 @@ body.pwa .rntopbar [data-r=quit]{display:none}
 #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#160c35,#5a2486 55%,#d9628f);z-index:1}#boot img{width:min(70vw,360px)}
 </style></head><body class="pwa"><div id="boot"><img src="run-icon-512.png" alt="Dahab Run"></div><div id="toast"></div>
 <script>
-const BUILD='1796035576';const $=q=>document.querySelector(q);
+const BUILD='1796038750';const $=q=>document.querySelector(q);
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function toast(m){const el=$('#toast');el.textContent=m;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2200)}
@@ -2695,5 +2695,5 @@ runQuit=function(){if(RN.state!=='ready'){RN.state='ready';try{runReset(false)}c
 function boot(){runStart();setTimeout(()=>{const b=$('#boot');if(b)b.remove()},400)}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 addEventListener('pointerdown',()=>{try{sndInit();if(SND.mode==='all')musicStart()}catch(e){}},{once:true});
-if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('run-sw.js').then(r=>{r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('Update ready — reopen the game')})})}).catch(e=>console.warn(e))})}
+if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('run-sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>0);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>0)})}).catch(e=>console.warn(e))})}
 </script></body></html>
